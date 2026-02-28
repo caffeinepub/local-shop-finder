@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Warm neutral palette */
+    --background: 0.98 0.005 80;
+    --foreground: 0.18 0.02 60;
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.02 60;
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.02 60;
+    --primary: 0.25 0.06 250;
+    --primary-foreground: 0.99 0 0;
+    --secondary: 0.94 0.01 80;
+    --secondary-foreground: 0.25 0.04 60;
+    --muted: 0.94 0.01 80;
+    --muted-foreground: 0.52 0.02 60;
+    --accent: 0.94 0.01 80;
+    --accent-foreground: 0.25 0.04 60;
+    --destructive: 0.58 0.22 27;
+    --destructive-foreground: 0.99 0 0;
+    --border: 0.88 0.01 80;
+    --input: 0.88 0.01 80;
+    --ring: 0.55 0.04 250;
+
+    /* Category accent colors */
+    --grocery: 0.55 0.18 145;
+    --grocery-bg: 0.95 0.06 145;
+    --grocery-text: 0.32 0.12 145;
+
+    --tuition: 0.52 0.18 250;
+    --tuition-bg: 0.94 0.06 250;
+    --tuition-text: 0.30 0.14 250;
+
+    --bookstore: 0.68 0.18 65;
+    --bookstore-bg: 0.97 0.07 80;
+    --bookstore-text: 0.40 0.14 65;
+
+    --pharmacy: 0.58 0.22 27;
+    --pharmacy-bg: 0.97 0.06 27;
+    --pharmacy-text: 0.38 0.16 27;
+
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.145 0 0;
+    --sidebar-primary: 0.205 0 0;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.97 0 0;
+    --sidebar-accent-foreground: 0.205 0 0;
+    --sidebar-border: 0.922 0 0;
+    --sidebar-ring: 0.708 0 0;
+  }
+
+  .dark {
+    --background: 0.14 0.02 250;
+    --foreground: 0.95 0.01 80;
+    --card: 0.18 0.025 250;
+    --card-foreground: 0.95 0.01 80;
+    --popover: 0.22 0.025 250;
+    --popover-foreground: 0.95 0.01 80;
+    --primary: 0.65 0.14 250;
+    --primary-foreground: 0.12 0.02 250;
+    --secondary: 0.24 0.03 250;
+    --secondary-foreground: 0.90 0.01 80;
+    --muted: 0.24 0.03 250;
+    --muted-foreground: 0.65 0.02 80;
+    --accent: 0.28 0.04 250;
+    --accent-foreground: 0.90 0.01 80;
+    --destructive: 0.65 0.22 27;
+    --destructive-foreground: 0.99 0 0;
+    --border: 1 0 0 / 10%;
+    --input: 1 0 0 / 15%;
+    --ring: 0.55 0.08 250;
+
+    --grocery: 0.62 0.18 145;
+    --grocery-bg: 0.22 0.06 145;
+    --grocery-text: 0.80 0.12 145;
+
+    --tuition: 0.60 0.18 250;
+    --tuition-bg: 0.22 0.06 250;
+    --tuition-text: 0.80 0.12 250;
+
+    --bookstore: 0.72 0.18 65;
+    --bookstore-bg: 0.24 0.07 65;
+    --bookstore-text: 0.85 0.12 65;
+
+    --pharmacy: 0.65 0.22 27;
+    --pharmacy-bg: 0.24 0.06 27;
+    --pharmacy-text: 0.85 0.14 27;
+
+    --chart-1: 0.488 0.243 264.376;
+    --chart-2: 0.696 0.17 162.48;
+    --chart-3: 0.769 0.188 70.08;
+    --chart-4: 0.627 0.265 303.9;
+    --chart-5: 0.645 0.246 16.439;
+    --sidebar: 0.205 0 0;
+    --sidebar-foreground: 0.985 0 0;
+    --sidebar-primary: 0.488 0.243 264.376;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.269 0 0;
+    --sidebar-accent-foreground: 0.985 0 0;
+    --sidebar-border: 1 0 0 / 10%;
+    --sidebar-ring: 0.439 0 0;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer utilities {
+  .category-grocery {
+    background-color: oklch(var(--grocery-bg));
+    color: oklch(var(--grocery-text));
+  }
+  .category-tuition {
+    background-color: oklch(var(--tuition-bg));
+    color: oklch(var(--tuition-text));
+  }
+  .category-bookstore {
+    background-color: oklch(var(--bookstore-bg));
+    color: oklch(var(--bookstore-text));
+  }
+  .category-pharmacy {
+    background-color: oklch(var(--pharmacy-bg));
+    color: oklch(var(--pharmacy-text));
+  }
+
+  .filter-btn-grocery.active {
+    background-color: oklch(var(--grocery));
+    color: white;
+    border-color: oklch(var(--grocery));
+  }
+  .filter-btn-tuition.active {
+    background-color: oklch(var(--tuition));
+    color: white;
+    border-color: oklch(var(--tuition));
+  }
+  .filter-btn-bookstore.active {
+    background-color: oklch(var(--bookstore));
+    color: white;
+    border-color: oklch(var(--bookstore));
+  }
+  .filter-btn-pharmacy.active {
+    background-color: oklch(var(--pharmacy));
+    color: white;
+    border-color: oklch(var(--pharmacy));
+  }
+  .filter-btn-all.active {
+    background-color: oklch(var(--primary));
+    color: oklch(var(--primary-foreground));
+    border-color: oklch(var(--primary));
+  }
+
+  .card-selected {
+    box-shadow: 0 0 0 2px oklch(var(--primary));
+  }
+}

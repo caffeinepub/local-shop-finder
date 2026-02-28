@@ -1,0 +1,77 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-28T22:07:28.044Z",
+  "summary": "The diff implements most requirements well, but has notable gaps: the backend Motoko actor only has 4 shops (1 per category, not the required 3+ per category), and the map uses OpenStreetMap instead of Google Maps JavaScript API or Maps Embed API as required. The frontend data is served from a static file rather than fetched from the backend actor. The logo file reference exists in the header but there is no evidence the actual image asset was added to frontend/public/assets/generated/.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Pre-populate with realistic sample data covering all four categories with at least 3 entries each. Actor exposes query functions to retrieve all shops and filter by category.",
+      "reason": "The Motoko backend actor (backend/main.mo) only contains 4 shops total — one per category — which does not satisfy the 'at least 3 entries each' AC. Furthermore, no public query functions (getAllShops, getShopsByCategory, etc.) are defined in the actor; the shops map is declared but no public query methods are exposed.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Embed a Google Maps view using the Google Maps JavaScript API via an iframe embed or Maps Embed API.",
+      "reason": "The ShopMap component uses OpenStreetMap (openstreetmap.org) via iframe, not Google Maps JavaScript API or Maps Embed API as explicitly required by the build request constraints.",
+      "evidence": [
+        "frontend/src/components/ShopMap.tsx"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Logo image saved as a static asset in frontend/public/assets/generated/.",
+      "reason": "While the AppHeader references /assets/generated/shop-finder-logo.dim_256x256.png, there is no evidence in the diff of the actual image file being added to frontend/public/assets/generated/. No image file appears in the added files list.",
+      "evidence": [
+        "frontend/src/components/AppHeader.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Shop data served from a static frontend file instead of the backend actor",
+      "reason": "REQ-1 and the build request constraints state all shop data must be stored and served from the Motoko backend actor. Instead, ALL_SHOPS is a static array in frontend/src/lib/shopData.ts and the frontend never calls the backend actor for shop data.",
+      "evidence": [
+        "frontend/src/lib/shopData.ts",
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "description": "Full dark mode theme support with dark color palette",
+      "reason": "The build request only specifies a clean modern visual theme with warm neutral backgrounds. A full dark mode variant was implemented via the .dark CSS class which was not requested.",
+      "evidence": [
+        "frontend/src/index.css"
+      ]
+    },
+    {
+      "description": "Website link on shop cards",
+      "reason": "REQ-4 specifies shop cards must show name, category badge, address, and a Contact button only. An optional website link was added to each ShopCard, which was not part of the acceptance criteria.",
+      "evidence": [
+        "frontend/src/components/ShopCard.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.82,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AppHeader.tsx",
+    "frontend/src/components/CategoryFilterBar.tsx",
+    "frontend/src/components/ShopCard.tsx",
+    "frontend/src/components/ShopListPanel.tsx",
+    "frontend/src/components/ShopMap.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/shopData.ts",
+    "frontend/src/main.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

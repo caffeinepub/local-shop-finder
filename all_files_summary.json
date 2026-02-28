@@ -1,0 +1,20 @@
+{
+  "backend/main.mo": "Motoko actor defining a Shop type with four categories and a pre-populated in-memory map of four sample shops (grocery, tuition center, book store, pharmacy).",
+  "feature_evidence.json": "Feature evidence report mapping implemented features (filter bar, map view, shop list panel, visual theme) to their source files, components, and test IDs with confidence ratings.",
+  "frontend-file-summaries.txt": "JSON document providing one-sentence summaries of each frontend source file, serving as a quick reference for the project's frontend structure.",
+  "frontend/index.css": "Tailwind base stylesheet defining OKLCH CSS custom properties for light and dark themes covering background, foreground, card, border, and chart colors.",
+  "frontend/index.html": "Minimal HTML entry point for the React app, mounting the app into a root div and loading the main TypeScript module.",
+  "frontend/src/App.tsx": "Root React component managing active category filter and selected shop state, rendering the header, filter bar, map panel, shop list panel, and footer in a responsive two-column layout.",
+  "frontend/src/components/AppHeader.tsx": "Sticky header component displaying the app logo, 'Local Shop Finder' title, subtitle, and a static 'New York, NY' location indicator.",
+  "frontend/src/components/CategoryFilterBar.tsx": "Horizontally scrollable filter bar with buttons for All, Grocery, Tuition Center, Book Store, and Pharmacy categories, showing icons, labels, and per-category shop counts with active state styling.",
+  "frontend/src/components/ShopCard.tsx": "Shop card component displaying name, category badge, address, a tel: Contact button, phone number, and optional website link, with highlighted styling when selected.",
+  "frontend/src/components/ShopListPanel.tsx": "Scrollable panel rendering a list of ShopCard components with a header showing the result count and an empty state message when no shops match the active filter.",
+  "frontend/src/components/ShopMap.tsx": "React component that renders an OpenStreetMap iframe with an SVG overlay of clickable, color-coded markers for each shop, calculated from lat/lng bounding box percentages.",
+  "frontend/src/hooks/useActor.ts": "Custom hook that creates and caches an ICP backend actor (anonymous or authenticated) using React Query, and invalidates dependent queries whenever the actor changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides an InternetIdentityProvider and useInternetIdentity hook for managing DFINITY Internet Identity authentication state, including login, logout, and identity persistence via AuthClient.",
+  "frontend/src/index.css": "Global stylesheet that imports fonts, configures Tailwind, and defines OKLCH-based CSS custom properties for light/dark themes including category-specific color tokens.",
+  "frontend/src/lib/shopData.ts": "Defines TypeScript types, category color/label mappings, and a static array of 12 sample shops across four categories (grocery, tuition center, book store, pharmacy) with coordinates in New York.",
+  "frontend/src/main.tsx": "Application entry point that mounts the React app wrapped with QueryClientProvider and InternetIdentityProvider.",
+  "frontend/tailwind.config.js": "Tailwind CSS configuration extending the default theme with custom OKLCH color tokens, fonts, border radii, box shadows, and animation keyframes, plus typography, container-queries, and animate plugins.",
+  "project_state.json": "Tracks the project state for a Local Shop Finder App, including existing features (map integration, category filtering, shop listing panel, visual theme, logo), architectural notes, and pending new feature requests."
+}

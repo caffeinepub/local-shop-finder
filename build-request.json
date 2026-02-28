@@ -1,0 +1,138 @@
+{
+  "kind": "build_request",
+  "title": "Local Shop Finder App",
+  "projectName": "Local Shop Finder",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a backend data store in the Motoko actor that holds a list of shop entries. Each entry must include: id, name, category (one of: 'Grocery', 'Tuition Center', 'Book Store', 'Pharmacy'), address, latitude, longitude, phone number, and website (optional). Pre-populate with realistic sample data covering all four categories.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Nearby grocery shops",
+          "Tuition centers",
+          "Book stores",
+          "Pharmacies"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Actor exposes a query function to retrieve all shops.",
+        "Actor exposes a query function to retrieve shops filtered by category.",
+        "All four categories are represented in sample data with at least 3 entries each.",
+        "Each shop record includes name, category, address, coordinates, and phone number."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Build a React frontend with a category filter bar at the top allowing the user to select one or all of the four categories: Grocery, Tuition Center, Book Store, Pharmacy. Selecting a category filters both the map markers and the shop list panel.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Nearby grocery shops",
+          "Tuition centers",
+          "Book stores",
+          "Pharmacies"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Filter bar shows buttons/tabs for All, Grocery, Tuition Center, Book Store, Pharmacy.",
+        "Selecting a category filters the displayed shops and map markers in real time.",
+        "Active category is visually highlighted."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Embed a Google Maps view (using the Google Maps JavaScript API via an iframe embed or Maps Embed API) that displays map markers for each shop in the currently selected category. Each marker should be distinguishable per category using a different color or icon.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "With Google Maps"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A Google Maps view is rendered and occupies a prominent section of the page.",
+        "Markers appear for all shops matching the active category filter.",
+        "Markers for different categories are visually distinct.",
+        "Clicking a marker highlights the corresponding shop card in the list panel."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Display a scrollable shop listing panel alongside the map. Each shop card must show the shop name, category badge, address, and a Contact button. The Contact button opens the device's phone dialer (tel: link) using the shop's phone number.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "contact button"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each shop is rendered as a card with name, category badge, and address.",
+        "A 'Contact' button is present on every card.",
+        "Tapping/clicking the Contact button triggers a tel: href with the shop's phone number.",
+        "Shop cards scroll independently of the map."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Apply a clean, modern visual theme inspired by local community directories: warm neutral backgrounds, bold category color accents (e.g., green for Grocery, blue for Tuition, amber for Book Store, red for Pharmacy), clear sans-serif typography, and a two-column layout (map on left, list panel on right) on desktop with a stacked layout on mobile.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The app has a consistent color scheme with distinct accent colors per category.",
+        "Layout is two-column on desktop and single-column (stacked) on mobile.",
+        "Typography is readable and consistent throughout.",
+        "Category badges on shop cards use the corresponding accent color."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Generate and use a custom app logo image for the header of the Local Shop Finder app, saved as a static asset in frontend/public/assets/generated/.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Logo image is displayed in the app header.",
+        "Logo is loaded from frontend/public/assets/generated/."
+      ]
+    }
+  ],
+  "constraints": [
+    "Google Maps integration must use the Maps Embed API or JavaScript API iframe approach — no external Node.js/server-side map proxy.",
+    "All shop data must be stored and served from the Motoko backend actor.",
+    "Do not use geolocation/GPS APIs to auto-detect the user's location.",
+    "Do not edit any files under frontend/src/hooks/ or frontend/src/components/ui."
+  ],
+  "nonGoals": [
+    "Real-time GPS-based user location detection.",
+    "User authentication or login.",
+    "User-submitted shop listings or reviews.",
+    "External database or third-party data source integration.",
+    "Directions or route planning within the map."
+  ],
+  "imageRequirements": {
+    "required": [
+      "App logo for a local shop finder: a stylized storefront pin icon with small icons representing a grocery basket, book, pill, and graduation cap arranged around it, on a clean white background (shop-finder-logo.dim_256x256.png)"
+    ],
+    "edits": []
+  }
+}

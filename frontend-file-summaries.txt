@@ -1,0 +1,11 @@
+{
+  "frontend/src/index.css": "Global styles with OKLCH color system featuring warm neutral backgrounds, category-specific accent colors (green/grocery, blue/tuition, amber/bookstore, red/pharmacy), Inter/Plus Jakarta Sans fonts, and utility classes for category badges and filter buttons.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with custom fonts (Inter, Plus Jakarta Sans), category color tokens (grocery, tuition, bookstore, pharmacy), enhanced border radius, card shadow utilities, and fade-in animation.",
+  "frontend/src/lib/shopData.ts": "Static shop data library with 12 shops across 4 categories, category label/color mappings, and TypeScript types mirroring the backend's Shop and Category types.",
+  "frontend/src/components/AppHeader.tsx": "Sticky app header with logo image, \"Local Shop Finder\" title, subtitle, and location indicator.",
+  "frontend/src/components/CategoryFilterBar.tsx": "Horizontal scrollable filter bar with category buttons (All, Grocery, Tuition Center, Book Store, Pharmacy), active state highlighting, icons, and shop counts.",
+  "frontend/src/components/ShopCard.tsx": "Individual shop card with name, category badge, address, Contact (tel:) button, phone number display, and optional website link; highlights when selected.",
+  "frontend/src/components/ShopListPanel.tsx": "Scrollable panel rendering a list of ShopCard components with a header showing count and an empty state when no shops match the filter.",
+  "frontend/src/components/ShopMap.tsx": "Map component using OpenStreetMap iframe embed with SVG marker overlay showing color-coded shop pins, a legend, and a tooltip for the selected shop.",
+  "frontend/src/App.tsx": "Main app component managing category filter state, selected shop state, filtered shop data, and rendering the full layout with header, filter bar, map+list panels, and footer."
+}

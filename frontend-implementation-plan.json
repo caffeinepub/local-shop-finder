@@ -1,0 +1,124 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Local Shop Finder App",
+  "requirements": [
+    {
+      "id": "REQ-2",
+      "summary": "Build category filter bar that allows users to filter shops by category (All, Grocery, Tuition Center, Book Store, Pharmacy)",
+      "acceptanceCriteria": [
+        "Filter bar shows buttons/tabs for All, Grocery, Tuition Center, Book Store, Pharmacy.",
+        "Selecting a category filters the displayed shops and map markers in real time.",
+        "Active category is visually highlighted."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add category filter state management and wire the filter bar component to control both map markers and shop list display. Import and render the CategoryFilterBar component, pass category state and setter, and apply filtering logic to shop data before passing to map and list components."
+        },
+        {
+          "path": "frontend/src/components/CategoryFilterBar.tsx",
+          "operation": "create",
+          "description": "Create a category filter bar component that displays buttons for All, Grocery, Tuition Center, Book Store, and Pharmacy. Accept activeCategory and setActiveCategory props. Apply visual highlighting to the active category button using category-specific accent colors."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Embed Google Maps view displaying color-coded markers for shops in the selected category",
+      "acceptanceCriteria": [
+        "A Google Maps view is rendered and occupies a prominent section of the page.",
+        "Markers appear for all shops matching the active category filter.",
+        "Markers for different categories are visually distinct.",
+        "Clicking a marker highlights the corresponding shop card in the list panel."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ShopMap.tsx",
+          "operation": "create",
+          "description": "Create a map component that embeds Google Maps using the Maps JavaScript API via an iframe or script tag approach. Accept a filtered list of shops and render markers with category-specific colors (green for Grocery, blue for Tuition Center, amber for Book Store, red for Pharmacy). Implement marker click handler that emits the selected shop ID to parent component for highlighting the corresponding shop card."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import and render the ShopMap component, pass filtered shop data and selected shop ID state. Wire marker selection to highlight the corresponding shop card in the ShopListPanel."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Display scrollable shop listing panel with shop cards showing name, category badge, address, and Contact button",
+      "acceptanceCriteria": [
+        "Each shop is rendered as a card with name, category badge, and address.",
+        "A 'Contact' button is present on every card.",
+        "Tapping/clicking the Contact button triggers a tel: href with the shop's phone number.",
+        "Shop cards scroll independently of the map."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ShopListPanel.tsx",
+          "operation": "create",
+          "description": "Create a scrollable shop list panel component that accepts a filtered list of shops and selected shop ID. Map over shops and render ShopCard components for each. Apply scrollable container styling to enable independent scrolling."
+        },
+        {
+          "path": "frontend/src/components/ShopCard.tsx",
+          "operation": "create",
+          "description": "Create a shop card component that displays shop name, category badge with category-specific accent color, address, and a Contact button. The Contact button uses a tel: link with the shop's phone number. Accept isSelected prop to apply highlight styling when the corresponding map marker is clicked."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import and render the ShopListPanel component, pass filtered shop data and selected shop ID state. Ensure two-column layout on desktop (map left, list right) and stacked layout on mobile."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Apply clean, modern visual theme with warm neutral backgrounds, category color accents, and responsive two-column/stacked layout",
+      "acceptanceCriteria": [
+        "The app has a consistent color scheme with distinct accent colors per category.",
+        "Layout is two-column on desktop and single-column (stacked) on mobile.",
+        "Typography is readable and consistent throughout.",
+        "Category badges on shop cards use the corresponding accent color."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define global CSS custom properties for category accent colors (green for Grocery, blue for Tuition Center, amber for Book Store, red for Pharmacy), warm neutral background colors, and consistent sans-serif typography. Ensure base styles support the clean, modern community directory aesthetic."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with category-specific accent colors, neutral background tones, and responsive breakpoint utilities. Configure typography settings for readability."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Apply responsive layout classes to create a two-column grid on desktop (map left, list right) and stacked single-column layout on mobile. Ensure consistent spacing and padding aligned with the modern community directory theme."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Generate and display custom app logo image in the header",
+      "acceptanceCriteria": [
+        "Logo image is displayed in the app header.",
+        "Logo is loaded from frontend/public/assets/generated/."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AppHeader.tsx",
+          "operation": "create",
+          "description": "Create an app header component that displays the Local Shop Finder title and the generated logo image. Load the logo from frontend/public/assets/generated/shop-finder-logo.dim_256x256.png using an img tag with appropriate alt text and sizing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import and render the AppHeader component at the top of the application layout, above the category filter bar and main content area."
+        }
+      ]
+    }
+  ]
+}
