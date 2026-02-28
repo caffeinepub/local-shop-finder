@@ -1,0 +1,24 @@
+{
+  "name": "Local Shop Finder",
+  "short_name": "ShopFinder",
+  "description": "Find local shops near you — groceries, tuition centers, bookstores, and pharmacies.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#faf9f7",
+  "background_color": "#faf9f7",
+  "icons": [
+    {
+      "src": "/assets/generated/pwa-icon-192.dim_192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/generated/pwa-icon-512.dim_512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

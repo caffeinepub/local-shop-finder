@@ -3,9 +3,30 @@
         <meta charset='UTF-8' />
         <meta name='viewport' content='width=device-width, initial-scale=1.0' />
         <title>Local Shop Finder</title>
+
+        <!-- PWA Manifest -->
+        <link rel='manifest' href='/manifest.json' />
+
+        <!-- Theme color (warm neutral matching app background) -->
+        <meta name='theme-color' content='#faf9f7' />
+
+        <!-- Apple PWA meta tags -->
+        <meta name='apple-mobile-web-app-capable' content='yes' />
+        <meta name='apple-mobile-web-app-status-bar-style' content='default' />
+        <meta name='apple-mobile-web-app-title' content='Local Shop Finder' />
+        <link rel='apple-touch-icon' href='/assets/generated/pwa-icon-192.dim_192x192.png' />
     </head>
     <body>
         <div id='root'></div>
         <script type='module' src='/src/main.tsx'></script>
+        <script>
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', function () {
+                    navigator.serviceWorker.register('/sw.js').catch(function (err) {
+                        console.warn('Service worker registration failed:', err);
+                    });
+                });
+            }
+        </script>
     </body>
 </html>

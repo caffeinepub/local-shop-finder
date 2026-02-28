@@ -1,137 +1,101 @@
 {
   "kind": "build_request",
-  "title": "Local Shop Finder App",
+  "title": "Upgrade app to Progressive Web App (PWA)",
   "projectName": "Local Shop Finder",
   "priority": "normal",
   "requirements": [
     {
-      "id": "REQ-1",
-      "text": "Create a backend data store in the Motoko actor that holds a list of shop entries. Each entry must include: id, name, category (one of: 'Grocery', 'Tuition Center', 'Book Store', 'Pharmacy'), address, latitude, longitude, phone number, and website (optional). Pre-populate with realistic sample data covering all four categories.",
-      "target": "backend",
+      "id": "REQ-7",
+      "text": "Add a Web App Manifest file (frontend/public/manifest.json) with the app name 'Local Shop Finder', short name 'ShopFinder', start URL, display mode 'standalone', theme color and background color matching the app's warm neutral theme, and icon references for 192x192 and 512x512 PNG icons.",
+      "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-2"
+          "msg-recent"
         ],
         "quotes": [
-          "Nearby grocery shops",
-          "Tuition centers",
-          "Book stores",
-          "Pharmacies"
+          "Would you like me to make your Local Shop Finder into a PWA so users can install it from their browser?",
+          "Yes"
         ]
       },
       "acceptanceCriteria": [
-        "Actor exposes a query function to retrieve all shops.",
-        "Actor exposes a query function to retrieve shops filtered by category.",
-        "All four categories are represented in sample data with at least 3 entries each.",
-        "Each shop record includes name, category, address, coordinates, and phone number."
+        "A valid manifest.json file exists at frontend/public/manifest.json",
+        "Manifest includes name, short_name, start_url, display: standalone, theme_color, background_color, and icons array",
+        "Icons array references 192x192 and 512x512 PNG assets"
       ]
     },
     {
-      "id": "REQ-2",
-      "text": "Build a React frontend with a category filter bar at the top allowing the user to select one or all of the four categories: Grocery, Tuition Center, Book Store, Pharmacy. Selecting a category filters both the map markers and the shop list panel.",
+      "id": "REQ-8",
+      "text": "Register a service worker (frontend/public/sw.js) that caches the app shell (HTML, CSS, JS, and static assets) for offline use. Register it from frontend/index.html or the app entry point so the app loads offline after first visit.",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-2"
+          "msg-recent"
         ],
         "quotes": [
-          "Nearby grocery shops",
-          "Tuition centers",
-          "Book stores",
-          "Pharmacies"
+          "Upgrade app to Progressive Web App (PWA) with manifest and service worker so users can install it from their mobile browser"
         ]
       },
       "acceptanceCriteria": [
-        "Filter bar shows buttons/tabs for All, Grocery, Tuition Center, Book Store, Pharmacy.",
-        "Selecting a category filters the displayed shops and map markers in real time.",
-        "Active category is visually highlighted."
+        "A service worker file exists at frontend/public/sw.js",
+        "Service worker caches app shell assets on install",
+        "App loads offline after first visit",
+        "Service worker is registered in the app entry point"
       ]
     },
     {
-      "id": "REQ-3",
-      "text": "Embed a Google Maps view (using the Google Maps JavaScript API via an iframe embed or Maps Embed API) that displays map markers for each shop in the currently selected category. Each marker should be distinguishable per category using a different color or icon.",
+      "id": "REQ-9",
+      "text": "Link the Web App Manifest in frontend/index.html via a <link rel='manifest'> tag, and add the necessary <meta> tags for PWA: theme-color, apple-mobile-web-app-capable, apple-mobile-web-app-status-bar-style, and apple-mobile-web-app-title.",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-2"
+          "msg-recent"
         ],
         "quotes": [
-          "With Google Maps"
+          "it feels more like a native app when added to the home screen"
         ]
       },
       "acceptanceCriteria": [
-        "A Google Maps view is rendered and occupies a prominent section of the page.",
-        "Markers appear for all shops matching the active category filter.",
-        "Markers for different categories are visually distinct.",
-        "Clicking a marker highlights the corresponding shop card in the list panel."
+        "frontend/index.html contains <link rel='manifest' href='/manifest.json'>",
+        "theme-color meta tag is present and matches the app theme",
+        "apple-mobile-web-app-capable meta tag is set to 'yes'",
+        "apple-mobile-web-app-title meta tag is set to 'Local Shop Finder'"
       ]
     },
     {
-      "id": "REQ-4",
-      "text": "Display a scrollable shop listing panel alongside the map. Each shop card must show the shop name, category badge, address, and a Contact button. The Contact button opens the device's phone dialer (tel: link) using the shop's phone number.",
+      "id": "REQ-10",
+      "text": "Generate and include PWA icon images at 192x192 and 512x512 pixels as static assets in frontend/public/assets/generated/, and reference them in the manifest.json icons array.",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-2"
+          "msg-recent"
         ],
         "quotes": [
-          "contact button"
+          "Upgrade app to Progressive Web App (PWA)"
         ]
       },
       "acceptanceCriteria": [
-        "Each shop is rendered as a card with name, category badge, and address.",
-        "A 'Contact' button is present on every card.",
-        "Tapping/clicking the Contact button triggers a tel: href with the shop's phone number.",
-        "Shop cards scroll independently of the map."
-      ]
-    },
-    {
-      "id": "REQ-5",
-      "text": "Apply a clean, modern visual theme inspired by local community directories: warm neutral backgrounds, bold category color accents (e.g., green for Grocery, blue for Tuition, amber for Book Store, red for Pharmacy), clear sans-serif typography, and a two-column layout (map on left, list panel on right) on desktop with a stacked layout on mobile.",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ]
-      },
-      "acceptanceCriteria": [
-        "The app has a consistent color scheme with distinct accent colors per category.",
-        "Layout is two-column on desktop and single-column (stacked) on mobile.",
-        "Typography is readable and consistent throughout.",
-        "Category badges on shop cards use the corresponding accent color."
-      ]
-    },
-    {
-      "id": "REQ-6",
-      "text": "Generate and use a custom app logo image for the header of the Local Shop Finder app, saved as a static asset in frontend/public/assets/generated/.",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-2"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Logo image is displayed in the app header.",
-        "Logo is loaded from frontend/public/assets/generated/."
+        "A 192x192 PNG icon exists in frontend/public/assets/generated/",
+        "A 512x512 PNG icon exists in frontend/public/assets/generated/",
+        "Both icons are referenced in manifest.json icons array with correct sizes and type 'image/png'"
       ]
     }
   ],
   "constraints": [
-    "Google Maps integration must use the Maps Embed API or JavaScript API iframe approach — no external Node.js/server-side map proxy.",
-    "All shop data must be stored and served from the Motoko backend actor.",
-    "Do not use geolocation/GPS APIs to auto-detect the user's location.",
-    "Do not edit any files under frontend/src/hooks/ or frontend/src/components/ui."
+    "Do not modify any files listed in frontend.immutablePaths",
+    "Do not change the existing backend Motoko actor or data schema",
+    "Do not alter the existing visual theme or layout"
   ],
   "nonGoals": [
-    "Real-time GPS-based user location detection.",
-    "User authentication or login.",
-    "User-submitted shop listings or reviews.",
-    "External database or third-party data source integration.",
-    "Directions or route planning within the map."
+    "Publishing to Apple App Store or Google Play Store",
+    "Native mobile app development",
+    "Push notifications",
+    "Background sync",
+    "Server-side rendering"
   ],
   "imageRequirements": {
     "required": [
-      "App logo for a local shop finder: a stylized storefront pin icon with small icons representing a grocery basket, book, pill, and graduation cap arranged around it, on a clean white background (shop-finder-logo.dim_256x256.png)"
+      "Colorful shop finder app icon with a map pin and shopping bag motif on a warm neutral background, suitable as a PWA home screen icon (pwa-icon-192.dim_192x192.png)",
+      "Colorful shop finder app icon with a map pin and shopping bag motif on a warm neutral background, suitable as a PWA home screen icon at large size (pwa-icon-512.dim_512x512.png)"
     ],
     "edits": []
   }

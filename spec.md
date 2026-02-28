@@ -1,14 +1,12 @@
 # Specification
 
 ## Summary
-**Goal:** Build a Local Shop Finder app with a Motoko backend storing shop data and a React frontend featuring a Google Maps view, category filtering, and a shop listing panel.
+**Goal:** Upgrade the Local Shop Finder app to a Progressive Web App (PWA) so users can install it from their mobile browser and use it offline.
 
 **Planned changes:**
-- Create a Motoko actor with a list of shop entries (id, name, category, address, latitude, longitude, phone, optional website), pre-populated with at least 3 entries per category (Grocery, Tuition Center, Book Store, Pharmacy), exposing query functions to get all shops or filter by category.
-- Build a React frontend with a category filter bar (All, Grocery, Tuition Center, Book Store, Pharmacy) that filters both the map markers and shop list in real time, with the active category visually highlighted.
-- Embed a Google Maps view (Maps Embed API / JavaScript API iframe) displaying color/icon-differentiated markers per category; clicking a marker highlights the corresponding shop card.
-- Display a scrollable shop listing panel with cards showing shop name, category badge, address, and a Contact button (tel: link).
-- Apply a clean, modern two-column layout (map left, list right) on desktop and stacked on mobile, with warm neutral backgrounds and distinct accent colors per category (green = Grocery, blue = Tuition Center, amber = Book Store, red = Pharmacy).
-- Show the app logo in the header, loaded from `frontend/public/assets/generated/`.
+- Add a `manifest.json` file with app name, short name, standalone display mode, theme/background colors, and icon references for 192x192 and 512x512 PNG icons
+- Add a service worker (`sw.js`) that caches the app shell for offline use and is registered from the app entry point
+- Update `index.html` with a `<link rel="manifest">` tag and PWA-related meta tags (theme-color, apple-mobile-web-app-capable, apple-mobile-web-app-status-bar-style, apple-mobile-web-app-title)
+- Add 192x192 and 512x512 PNG icon assets referenced in the manifest
 
-**User-visible outcome:** Users can browse local shops across four categories on an interactive Google Map with a side panel of shop cards, filter by category, and tap a Contact button to call a shop directly.
+**User-visible outcome:** Users can install Local Shop Finder from their mobile browser as a home screen app, and the app loads offline after the first visit.

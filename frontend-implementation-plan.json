@@ -1,122 +1,76 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "Local Shop Finder App",
+  "title": "Upgrade app to Progressive Web App (PWA)",
   "requirements": [
     {
-      "id": "REQ-2",
-      "summary": "Build category filter bar that allows users to filter shops by category (All, Grocery, Tuition Center, Book Store, Pharmacy)",
+      "id": "REQ-7",
+      "summary": "Add Web App Manifest file with app metadata, theme colors, and icon references",
       "acceptanceCriteria": [
-        "Filter bar shows buttons/tabs for All, Grocery, Tuition Center, Book Store, Pharmacy.",
-        "Selecting a category filters the displayed shops and map markers in real time.",
-        "Active category is visually highlighted."
+        "A valid manifest.json file exists at frontend/public/manifest.json",
+        "Manifest includes name, short_name, start_url, display: standalone, theme_color, background_color, and icons array",
+        "Icons array references 192x192 and 512x512 PNG assets"
       ],
       "file_operations": [
         {
-          "path": "frontend/src/App.tsx",
-          "operation": "modify",
-          "description": "Add category filter state management and wire the filter bar component to control both map markers and shop list display. Import and render the CategoryFilterBar component, pass category state and setter, and apply filtering logic to shop data before passing to map and list components."
-        },
-        {
-          "path": "frontend/src/components/CategoryFilterBar.tsx",
+          "path": "frontend/public/manifest.json",
           "operation": "create",
-          "description": "Create a category filter bar component that displays buttons for All, Grocery, Tuition Center, Book Store, and Pharmacy. Accept activeCategory and setActiveCategory props. Apply visual highlighting to the active category button using category-specific accent colors."
+          "description": "Create Web App Manifest with name 'Local Shop Finder', short_name 'ShopFinder', start_url '/', display 'standalone', theme_color and background_color matching the app's warm neutral theme (use OKLCH values from frontend/src/index.css), and icons array referencing frontend/public/assets/generated/pwa-icon-192.dim_192x192.png (192x192) and frontend/public/assets/generated/pwa-icon-512.dim_512x512.png (512x512) with type 'image/png'."
         }
       ]
     },
     {
-      "id": "REQ-3",
-      "summary": "Embed Google Maps view displaying color-coded markers for shops in the selected category",
+      "id": "REQ-8",
+      "summary": "Register service worker for offline app shell caching",
       "acceptanceCriteria": [
-        "A Google Maps view is rendered and occupies a prominent section of the page.",
-        "Markers appear for all shops matching the active category filter.",
-        "Markers for different categories are visually distinct.",
-        "Clicking a marker highlights the corresponding shop card in the list panel."
+        "A service worker file exists at frontend/public/sw.js",
+        "Service worker caches app shell assets on install",
+        "App loads offline after first visit",
+        "Service worker is registered in the app entry point"
       ],
       "file_operations": [
         {
-          "path": "frontend/src/components/ShopMap.tsx",
+          "path": "frontend/public/sw.js",
           "operation": "create",
-          "description": "Create a map component that embeds Google Maps using the Maps JavaScript API via an iframe or script tag approach. Accept a filtered list of shops and render markers with category-specific colors (green for Grocery, blue for Tuition Center, amber for Book Store, red for Pharmacy). Implement marker click handler that emits the selected shop ID to parent component for highlighting the corresponding shop card."
+          "description": "Create service worker that caches app shell (HTML, CSS, JS, static assets including /index.html, /src/main.tsx, /index.css, /assets/generated/ icons) on install event using cache-first strategy, and serves cached assets when offline."
         },
         {
-          "path": "frontend/src/App.tsx",
+          "path": "frontend/index.html",
           "operation": "modify",
-          "description": "Import and render the ShopMap component, pass filtered shop data and selected shop ID state. Wire marker selection to highlight the corresponding shop card in the ShopListPanel."
+          "description": "Add service worker registration script that checks for 'serviceWorker' in navigator, then registers /sw.js with error handling, ensuring registration occurs after page load."
         }
       ]
     },
     {
-      "id": "REQ-4",
-      "summary": "Display scrollable shop listing panel with shop cards showing name, category badge, address, and Contact button",
+      "id": "REQ-9",
+      "summary": "Link manifest and add PWA meta tags to index.html",
       "acceptanceCriteria": [
-        "Each shop is rendered as a card with name, category badge, and address.",
-        "A 'Contact' button is present on every card.",
-        "Tapping/clicking the Contact button triggers a tel: href with the shop's phone number.",
-        "Shop cards scroll independently of the map."
+        "frontend/index.html contains <link rel='manifest' href='/manifest.json'>",
+        "theme-color meta tag is present and matches the app theme",
+        "apple-mobile-web-app-capable meta tag is set to 'yes'",
+        "apple-mobile-web-app-title meta tag is set to 'Local Shop Finder'"
       ],
       "file_operations": [
         {
-          "path": "frontend/src/components/ShopListPanel.tsx",
-          "operation": "create",
-          "description": "Create a scrollable shop list panel component that accepts a filtered list of shops and selected shop ID. Map over shops and render ShopCard components for each. Apply scrollable container styling to enable independent scrolling."
-        },
-        {
-          "path": "frontend/src/components/ShopCard.tsx",
-          "operation": "create",
-          "description": "Create a shop card component that displays shop name, category badge with category-specific accent color, address, and a Contact button. The Contact button uses a tel: link with the shop's phone number. Accept isSelected prop to apply highlight styling when the corresponding map marker is clicked."
-        },
-        {
-          "path": "frontend/src/App.tsx",
+          "path": "frontend/index.html",
           "operation": "modify",
-          "description": "Import and render the ShopListPanel component, pass filtered shop data and selected shop ID state. Ensure two-column layout on desktop (map left, list right) and stacked layout on mobile."
+          "description": "Add <link rel='manifest' href='/manifest.json'> in the <head> section. Add <meta name='theme-color' content='<warm-neutral-color>'> matching the app theme from frontend/src/index.css. Add <meta name='apple-mobile-web-app-capable' content='yes'>, <meta name='apple-mobile-web-app-status-bar-style' content='default'>, and <meta name='apple-mobile-web-app-title' content='Local Shop Finder'>."
         }
       ]
     },
     {
-      "id": "REQ-5",
-      "summary": "Apply clean, modern visual theme with warm neutral backgrounds, category color accents, and responsive two-column/stacked layout",
+      "id": "REQ-10",
+      "summary": "Wire generated PWA icon images into manifest and ensure they exist as static assets",
       "acceptanceCriteria": [
-        "The app has a consistent color scheme with distinct accent colors per category.",
-        "Layout is two-column on desktop and single-column (stacked) on mobile.",
-        "Typography is readable and consistent throughout.",
-        "Category badges on shop cards use the corresponding accent color."
+        "A 192x192 PNG icon exists in frontend/public/assets/generated/",
+        "A 512x512 PNG icon exists in frontend/public/assets/generated/",
+        "Both icons are referenced in manifest.json icons array with correct sizes and type 'image/png'"
       ],
       "file_operations": [
         {
-          "path": "frontend/src/index.css",
+          "path": "frontend/public/manifest.json",
           "operation": "modify",
-          "description": "Define global CSS custom properties for category accent colors (green for Grocery, blue for Tuition Center, amber for Book Store, red for Pharmacy), warm neutral background colors, and consistent sans-serif typography. Ensure base styles support the clean, modern community directory aesthetic."
-        },
-        {
-          "path": "frontend/tailwind.config.js",
-          "operation": "modify",
-          "description": "Extend Tailwind theme with category-specific accent colors, neutral background tones, and responsive breakpoint utilities. Configure typography settings for readability."
-        },
-        {
-          "path": "frontend/src/App.tsx",
-          "operation": "modify",
-          "description": "Apply responsive layout classes to create a two-column grid on desktop (map left, list right) and stacked single-column layout on mobile. Ensure consistent spacing and padding aligned with the modern community directory theme."
-        }
-      ]
-    },
-    {
-      "id": "REQ-6",
-      "summary": "Generate and display custom app logo image in the header",
-      "acceptanceCriteria": [
-        "Logo image is displayed in the app header.",
-        "Logo is loaded from frontend/public/assets/generated/."
-      ],
-      "file_operations": [
-        {
-          "path": "frontend/src/components/AppHeader.tsx",
-          "operation": "create",
-          "description": "Create an app header component that displays the Local Shop Finder title and the generated logo image. Load the logo from frontend/public/assets/generated/shop-finder-logo.dim_256x256.png using an img tag with appropriate alt text and sizing."
-        },
-        {
-          "path": "frontend/src/App.tsx",
-          "operation": "modify",
-          "description": "Import and render the AppHeader component at the top of the application layout, above the category filter bar and main content area."
+          "description": "Ensure icons array references frontend/public/assets/generated/pwa-icon-192.dim_192x192.png with sizes '192x192' and type 'image/png', and frontend/public/assets/generated/pwa-icon-512.dim_512x512.png with sizes '512x512' and type 'image/png'. The generated images will be placed at these exact paths by the image generation system."
         }
       ]
     }
