@@ -2,10 +2,11 @@
   "kind": "feature_evidence_report",
   "features": [
     {
-      "featureId": "feature-add-a-web-app-manifest-file-frontend-public-manifest-json-with-the-app-name-local-shop-finder-short-name-shopfinder-start-url-display-mode-standalone-theme-color-and-background-color-matching-the-app-s-warm-neutral-theme-and-icon-references-for-192x192-and-512x512-png-icons",
-      "featureTitle": "Add a Web App Manifest file (frontend/public/manifest.json) with the app name 'Local Shop Finder', short name 'ShopFinder', start URL, display mode 'standalone', theme color and background color matching the app's warm neutral theme, and icon references for 192x192 and 512x512 PNG icons.",
+      "featureId": "feature-build-a-react-frontend-with-a-category-filter-bar-at-the-top-allowing-the-user-to-select-one-or-all-of-the-four-categories-grocery-tuition-center-book-store-pharmacy-selecting-a-category-filters-both-the-map-markers-and-the-shop-list-panel",
+      "featureTitle": "Build a React frontend with a category filter bar at the top allowing the user to select one or all of the four categories: Grocery, Tuition Center, Book Store, Pharmacy. Selecting a category filters both the map markers and the shop list panel.",
       "files": [
-        "frontend/public/manifest.json"
+        "frontend/src/App.tsx",
+        "frontend/src/components/CategoryFilterBar.tsx"
       ],
       "components": [
         "core-infrastructure@1.0.2",
@@ -15,16 +16,16 @@
         "github-export-icp-cli@1.0.0"
       ],
       "testIds": [
-        "REQ-7"
+        "REQ-2"
       ],
       "confidence": "high"
     },
     {
-      "featureId": "feature-register-a-service-worker-frontend-public-sw-js-that-caches-the-app-shell-html-css-js-and-static-assets-for-offline-use-register-it-from-frontend-index-html-or-the-app-entry-point-so-the-app-loads-offline-after-first-visit",
-      "featureTitle": "Register a service worker (frontend/public/sw.js) that caches the app shell (HTML, CSS, JS, and static assets) for offline use. Register it from frontend/index.html or the app entry point so the app loads offline after first visit.",
+      "featureId": "feature-embed-a-google-maps-view-using-the-google-maps-javascript-api-via-an-iframe-embed-or-maps-embed-api-that-displays-map-markers-for-each-shop-in-the-currently-selected-category-each-marker-should-be-distinguishable-per-category-using-a-different-color-or-icon",
+      "featureTitle": "Embed a Google Maps view (using the Google Maps JavaScript API via an iframe embed or Maps Embed API) that displays map markers for each shop in the currently selected category. Each marker should be distinguishable per category using a different color or icon.",
       "files": [
-        "frontend/index.html",
-        "frontend/public/sw.js"
+        "frontend/src/App.tsx",
+        "frontend/src/components/ShopMap.tsx"
       ],
       "components": [
         "core-infrastructure@1.0.2",
@@ -34,15 +35,17 @@
         "github-export-icp-cli@1.0.0"
       ],
       "testIds": [
-        "REQ-8"
+        "REQ-3"
       ],
       "confidence": "high"
     },
     {
-      "featureId": "feature-link-the-web-app-manifest-in-frontend-index-html-via-a-link-rel-manifest-tag-and-add-the-necessary-meta-tags-for-pwa-theme-color-apple-mobile-web-app-capable-apple-mobile-web-app-status-bar-style-and-apple-mobile-web-app-title",
-      "featureTitle": "Link the Web App Manifest in frontend/index.html via a <link rel='manifest'> tag, and add the necessary <meta> tags for PWA: theme-color, apple-mobile-web-app-capable, apple-mobile-web-app-status-bar-style, and apple-mobile-web-app-title.",
+      "featureId": "feature-display-a-scrollable-shop-listing-panel-alongside-the-map-each-shop-card-must-show-the-shop-name-category-badge-address-and-a-contact-button-the-contact-button-opens-the-device-s-phone-dialer-tel-link-using-the-shop-s-phone-number",
+      "featureTitle": "Display a scrollable shop listing panel alongside the map. Each shop card must show the shop name, category badge, address, and a Contact button. The Contact button opens the device's phone dialer (tel: link) using the shop's phone number.",
       "files": [
-        "frontend/index.html"
+        "frontend/src/App.tsx",
+        "frontend/src/components/ShopCard.tsx",
+        "frontend/src/components/ShopListPanel.tsx"
       ],
       "components": [
         "core-infrastructure@1.0.2",
@@ -52,15 +55,17 @@
         "github-export-icp-cli@1.0.0"
       ],
       "testIds": [
-        "REQ-9"
+        "REQ-4"
       ],
       "confidence": "high"
     },
     {
-      "featureId": "feature-generate-and-include-pwa-icon-images-at-192x192-and-512x512-pixels-as-static-assets-in-frontend-public-assets-generated-and-reference-them-in-the-manifest-json-icons-array",
-      "featureTitle": "Generate and include PWA icon images at 192x192 and 512x512 pixels as static assets in frontend/public/assets/generated/, and reference them in the manifest.json icons array.",
+      "featureId": "feature-apply-a-clean-modern-visual-theme-inspired-by-local-community-directories-warm-neutral-backgrounds-bold-category-color-accents-e-g-green-for-grocery-blue-for-tuition-amber-for-book-store-red-for-pharmacy-clear-sans-serif-typography-and-a-two-column-layout-map-on-left-list-panel-on-right-on-desktop-with-a-stacked-layout-on-mobile",
+      "featureTitle": "Apply a clean, modern visual theme inspired by local community directories: warm neutral backgrounds, bold category color accents (e.g., green for Grocery, blue for Tuition, amber for Book Store, red for Pharmacy), clear sans-serif typography, and a two-column layout (map on left, list panel on right) on desktop with a stacked layout on mobile.",
       "files": [
-        "frontend/public/manifest.json"
+        "frontend/src/App.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
       ],
       "components": [
         "core-infrastructure@1.0.2",
@@ -70,7 +75,26 @@
         "github-export-icp-cli@1.0.0"
       ],
       "testIds": [
-        "REQ-10"
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-and-use-a-custom-app-logo-image-for-the-header-of-the-local-shop-finder-app-saved-as-a-static-asset-in-frontend-public-assets-generated",
+      "featureTitle": "Generate and use a custom app logo image for the header of the Local Shop Finder app, saved as a static asset in frontend/public/assets/generated/.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AppHeader.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
       ],
       "confidence": "high"
     }

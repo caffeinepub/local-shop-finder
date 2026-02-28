@@ -1,15 +1,14 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 5,
-  "summary": "Local Shop Finder App that displays nearby grocery shops, tuition centers, book stores, and pharmacies using Google Maps integration with a contact button for each listing. Being upgraded to a Progressive Web App (PWA) so users can install it from their mobile browser.",
+  "projectStateVersion": 3,
+  "summary": "Local Shop Finder App that displays nearby grocery shops, tuition centers, book stores, and pharmacies using Google Maps integration with a contact button for each listing.",
   "architectural_notes": [
     "Use Google Maps API for map rendering and nearby place search",
-    "Category-based filtering: grocery shops, tuition centers, book stores, pharmacies",
-    "PWA support: add web manifest and service worker for installability on mobile browsers"
+    "Category-based filtering: grocery shops, tuition centers, book stores, pharmacies"
   ],
   "known_issues": [],
   "isFixRequest": false,
-  "imageRequirements": "## Required Images\n- Colorful shop finder app icon with a map pin and shopping bag motif on a warm neutral background, suitable as a PWA home screen icon (pwa-icon-192.dim_192x192.png)\n- Colorful shop finder app icon with a map pin and shopping bag motif on a warm neutral background, suitable as a PWA home screen icon at large size (pwa-icon-512.dim_512x512.png)",
+  "imageRequirements": "## Required Images\n- App logo for a local shop finder: a stylized storefront pin icon with small icons representing a grocery basket, book, pill, and graduation cap arranged around it, on a clean white background (shop-finder-logo.dim_256x256.png)",
   "existing_features": [
     {
       "id": "feature-build-a-react-frontend-with-a-category-filter-bar-at-the-top-allowing-the-user-to-select-one-or-all-of-the-four-categories-grocery-tuition-center-book-store-pharmacy-selecting-a-category-filters-both-the-map-markers-and-the-shop-list-panel",
@@ -48,38 +47,6 @@
       "title": "Generate and use a custom app logo image for the header of the Local Shop Finder app, saved as a static asset in frontend/public/assets/generated/.",
       "reqIds": [
         "REQ-6"
-      ],
-      "version": 1
-    },
-    {
-      "id": "feature-add-a-web-app-manifest-file-frontend-public-manifest-json-with-the-app-name-local-shop-finder-short-name-shopfinder-start-url-display-mode-standalone-theme-color-and-background-color-matching-the-app-s-warm-neutral-theme-and-icon-references-for-192x192-and-512x512-png-icons",
-      "title": "Add a Web App Manifest file (frontend/public/manifest.json) with the app name 'Local Shop Finder', short name 'ShopFinder', start URL, display mode 'standalone', theme color and background color matching the app's warm neutral theme, and icon references for 192x192 and 512x512 PNG icons.",
-      "reqIds": [
-        "REQ-7"
-      ],
-      "version": 1
-    },
-    {
-      "id": "feature-register-a-service-worker-frontend-public-sw-js-that-caches-the-app-shell-html-css-js-and-static-assets-for-offline-use-register-it-from-frontend-index-html-or-the-app-entry-point-so-the-app-loads-offline-after-first-visit",
-      "title": "Register a service worker (frontend/public/sw.js) that caches the app shell (HTML, CSS, JS, and static assets) for offline use. Register it from frontend/index.html or the app entry point so the app loads offline after first visit.",
-      "reqIds": [
-        "REQ-8"
-      ],
-      "version": 1
-    },
-    {
-      "id": "feature-link-the-web-app-manifest-in-frontend-index-html-via-a-link-rel-manifest-tag-and-add-the-necessary-meta-tags-for-pwa-theme-color-apple-mobile-web-app-capable-apple-mobile-web-app-status-bar-style-and-apple-mobile-web-app-title",
-      "title": "Link the Web App Manifest in frontend/index.html via a <link rel='manifest'> tag, and add the necessary <meta> tags for PWA: theme-color, apple-mobile-web-app-capable, apple-mobile-web-app-status-bar-style, and apple-mobile-web-app-title.",
-      "reqIds": [
-        "REQ-9"
-      ],
-      "version": 1
-    },
-    {
-      "id": "feature-generate-and-include-pwa-icon-images-at-192x192-and-512x512-pixels-as-static-assets-in-frontend-public-assets-generated-and-reference-them-in-the-manifest-json-icons-array",
-      "title": "Generate and include PWA icon images at 192x192 and 512x512 pixels as static assets in frontend/public/assets/generated/, and reference them in the manifest.json icons array.",
-      "reqIds": [
-        "REQ-10"
       ],
       "version": 1
     }
@@ -127,12 +94,6 @@
       "reqIds": [
         "REQ-1"
       ],
-      "status": "pending"
-    },
-    {
-      "id": "AR-8",
-      "summary": "Upgrade app to Progressive Web App (PWA) with manifest and service worker so users can install it from their mobile browser",
-      "reqIds": [],
       "status": "pending"
     }
   ],
